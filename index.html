@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bạn hợp kiểu học nào? – Solo &amp; Team</title>
+<meta name="claude:search" content="Game cho khách của quán cà phê học tập Solo &amp; Team. Người chơi kéo các tình huống học tập vào khu Solo hoặc Team trong thời gian giới hạn, rồi biết mình thuộc kiểu học Solo, Team hay linh hoạt và nhận hạng theo độ tinh tế khi chọn chỗ. Mỗi lượt chơi bốc ngẫu nhiên 10 câu từ ngân hàng nhiều tình huống, có câu khó.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff4e3;--bg2:#f7dcc0;--card:#fffdf9;--ink:#3b2a20;--mute:#8a7566;--solo:#e07b2e;--solo2:#f2a35e;--team:#2a8c80;--team2:#4cb5a8;--ok:#2e9e5b;--bad:#d1453b;--line:#ecdcc8;--shadow:0 8px 24px rgba(90,50,20,.15);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#241913;--bg2:#17100c;--card:#2d2019;--ink:#f6eadb;--mute:#b9a18f;--line:#47342a;--shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#241913;--bg2:#17100c;--card:#2d2019;--ink:#f6eadb;--mute:#b9a18f;--line:#47342a;--shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:14px}
+.wrap{width:100%;max-width:700px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:25px;font-weight:800;margin:4px 0 0;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.center{text-align:center}.hide{display:none!important}
+.big{font-size:56px;line-height:1.1}
+.rules{display:grid;gap:8px;text-align:left;margin:14px 0}
+.rules div{background:var(--bg1);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5}
+button{font:inherit;border:0;border-radius:16px;padding:14px;font-size:17px;font-weight:800;cursor:pointer}
+.go{background:var(--ink);color:var(--bg1);width:100%}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 16px;box-shadow:var(--shadow)}
+.hud small{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.tbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--team2),var(--solo2))}
+.tbar.low i{background:var(--bad)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--bg1);border:1px solid var(--line)}
+.chip.e{background:#e3f4e8;color:#1f7a45;border-color:#bfe3cb}.chip.h{background:#fde4e1;color:#b3342b;border-color:#f3c0bb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.e{background:#1c3a29;color:#8fe0ae;border-color:#2c5a40}:root:not([data-theme="light"]) .chip.h{background:#432320;color:#ffaaa2;border-color:#6a3631}}
+.qc{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:16px;cursor:grab;touch-action:none;user-select:none;box-shadow:var(--shadow);position:relative;z-index:5}
+.qc.drag{cursor:grabbing;transition:none;opacity:.92}
+.qc.back{transition:transform .25s}
+.qc .ic{font-size:34px}.qc .tx{font-size:17px;font-weight:600;line-height:1.5;margin-top:4px}
+.drop{font-size:12px;color:var(--mute);text-align:center;margin-top:8px;font-weight:600}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zone{border-radius:20px;padding:14px;color:#fff;cursor:pointer;min-height:150px;transition:transform .1s;user-select:none}
+.zone.S{background:linear-gradient(145deg,var(--solo),var(--solo2))}.zone.T{background:linear-gradient(145deg,var(--team),var(--team2))}
+.zone.over{outline:4px solid var(--ink);transform:scale(1.03)}
+.zone h3{margin:0;font-size:18px}.zone p{margin:2px 0 8px;font-size:12px;opacity:.92}
+.pl{display:flex;flex-wrap:wrap;gap:5px}.pl span{background:rgba(255,255,255,.28);border-radius:10px;padding:3px 7px;font-size:18px}
+.toast{border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.5;background:var(--bg1);text-align:center}
+.toast.ok{color:var(--ok)}.toast.bad{color:var(--bad)}
+.hint{font-size:12px;color:var(--mute);text-align:center}
+.stat{display:flex;gap:10px;margin:14px 0}.stat div{flex:1;border-radius:14px;padding:10px;background:var(--bg1);font-weight:800;font-size:19px}.stat span{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.pf{background:var(--bg1);border-radius:16px;padding:14px;text-align:left;font-size:14px;line-height:1.6;margin:10px 0}
+.meter{height:14px;border-radius:14px;overflow:hidden;display:flex;margin:8px 0}
+.meter i{display:block;height:100%}.meter .a{background:var(--solo)}.meter .b{background:var(--team)}
+.rk{font-size:13px;font-weight:700;color:var(--mute);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>☕ Bạn hợp kiểu học nào?</h1>
+
+<div class="card center" id="start">
+  <div class="big">🎯</div>
+  <h2 style="margin:6px 0 0">Khám phá kiểu học của bạn</h2>
+  <div class="rules">
+    <div>🃏 Mỗi lượt có <b>10 tình huống học tập</b> bốc ngẫu nhiên từ ngân hàng 26 câu, nên chơi lại sẽ gặp câu khác.</div>
+    <div>👆 <b>Kéo</b> thẻ tình huống vào khu <b>Solo</b> hoặc <b>Team</b> (hoặc chạm khu đó) theo cách bạn thấy hợp nhất. Mỗi câu có thời gian giới hạn.</div>
+    <div>🧭 Cuối lượt, bạn biết mình thuộc kiểu <b>Solo, Team hay linh hoạt</b> và việc nào hợp với chỗ nào.</div>
+    <div>🏅 Quán còn chấm hạng theo cách chọn chỗ hiệu quả. Có <b>5 câu khó</b> với tình huống nhiều chi tiết, dễ chọn nhầm, muốn hạng cao nhất phải vừa đúng vừa nhanh.</div>
+  </div>
+  <button class="go" id="btnStart">Bắt đầu</button>
+  <p class="hint">Phím tắt: ← Solo, → Team, Enter: câu tiếp</p>
+</div>
+
+<div id="game" class="hide" style="display:flex;flex-direction:column;gap:12px">
+  <div class="hud"><div><small>CÂU</small><span id="no">1/10</span></div><div><small>ĐIỂM</small><span id="sc">0</span></div><div><small>CÒN LẠI</small><span id="tl">20s</span></div></div>
+  <div class="tbar" id="tb"><i id="ti"></i></div>
+  <div class="chips" id="chips"></div>
+  <div class="qc" id="qc"><div class="ic" id="qi"></div><div class="tx" id="qt"></div></div>
+  <div class="drop" id="dr">👇 Kéo thẻ vào khu bạn thấy hợp nhất</div>
+  <div class="toast hide" id="toast"></div>
+  <button class="go hide" id="next">Câu tiếp theo →</button>
+  <div class="zones">
+    <div class="zone S" id="zS"><h3>🎧 Khu SOLO</h3><p>Yên tĩnh, tập trung một mình</p><div class="pl" id="pS"></div></div>
+    <div class="zone T" id="zT"><h3>👥 Khu TEAM</h3><p>Cùng nhau trao đổi, bàn bạc</p><div class="pl" id="pT"></div></div>
+  </div>
+</div>
+
+<div class="card center hide" id="end">
+  <div class="big" id="eI"></div>
+  <h2 id="eT" style="margin:6px 0 0"></h2>
+  <div class="meter"><i class="a" id="mA"></i><i class="b" id="mB"></i></div>
+  <div class="hint" id="mL"></div>
+  <div class="pf" id="eX"></div>
+  <div class="stat"><div id="eR"></div><div id="eE"></div><div id="eH"></div></div>
+  <div class="rk" id="eK"></div>
+  <button class="go" id="again" style="margin-top:12px">Chơi lại (bốc câu mới)</button>
+</div>
+</div>
+
+<script>
+var BANK=[
+// ===== Thường =====
+{l:"e",c:"Ôn tập",ic:"📚",a:"S",t:"Còn 3 tiếng nữa thi Giải tích. Bạn đã hiểu hết các chương, giờ chỉ cần đọc lại công thức và làm lại bài cũ.",w:"Ôn lại phần đã hiểu cần tập trung theo tốc độ riêng."},
+{l:"e",c:"Ý tưởng",ic:"💡",a:"T",t:"Nhóm 4 bạn cần nghĩ tên và ý tưởng cho dự án khởi nghiệp trong môn học. Hạn đề xuất còn 3 ngày, chưa ai có ý tưởng rõ ràng.",w:"Brainstorm cần nhiều góc nhìn để ý tưởng bật ra nhanh."},
+{l:"e",c:"Viết",ic:"✍️",a:"S",t:"Bạn phải viết bài luận cá nhân 1.500 từ, đã có dàn ý, nộp trước 23h59 tối nay.",w:"Viết cá nhân cần mạch suy nghĩ liền một dòng."},
+{l:"e",c:"Thuyết trình",ic:"🎤",a:"T",t:"Nhóm 4 bạn đã xong slide thuyết trình 10 phút. Giờ cần tập nói trôi chảy và canh giờ cho từng người.",w:"Tập nói cần có người nghe, góp ý và bấm giờ giúp."},
+{l:"e",c:"Ghi nhớ",ic:"🔤",a:"S",t:"Sáng mai có bài kiểm tra 15 phút về 50 từ vựng tiếng Anh mới. Bạn cần học thuộc nghĩa và cách viết.",w:"Học thuộc là việc cá nhân, mỗi người nhớ theo cách riêng."},
+{l:"e",c:"Phân công",ic:"📋",a:"T",t:"Nhóm 5 bạn cần chia việc cho dự án marketing: ai làm gì, deadline từng việc và cách báo cáo tiến độ.",w:"Phân công phải thống nhất ngay tại chỗ để ai cũng hiểu."},
+{l:"e",c:"Đọc hiểu",ic:"📖",a:"S",t:"Bạn cần đọc 40 trang giáo trình trong 90 phút để kịp buổi học chiều nay.",w:"Đọc hiểu một mình ít bị lạc đề."},
+{l:"e",c:"Giảng bài",ic:"🧑‍🏫",a:"T",t:"Bạn và một bạn cùng lớp đều đã học xong chương 3, muốn giảng lại cho nhau để kiểm tra xem mình có thật sự hiểu không.",w:"Giảng lại cho nhau là cách nhớ lâu và lộ chỗ chưa hiểu."},
+{l:"e",c:"Luyện đề",ic:"📝",a:"S",t:"Bạn muốn làm thử một đề thi trong đúng 90 phút, bấm giờ như thi thật, rồi tự chấm.",w:"Mô phỏng thi thật cần ngồi một mình."},
+{l:"e",c:"Thiết kế",ic:"🎨",a:"T",t:"Nhóm 4 bạn mỗi người đã thiết kế một phần poster, giờ cần chốt chung bộ màu, font và bố cục.",w:"Chốt phong cách chung phải nhìn cùng một màn hình."},
+{l:"e",c:"Nghe giảng",ic:"🎧",a:"S",t:"Bạn cần nghe lại một bài giảng ghi âm dài 45 phút để chép ý chính.",w:"Nghe và ghi chép cần yên tĩnh, không bị ngắt quãng."},
+{l:"e",c:"Phản biện",ic:"🗣️",a:"T",t:"Hai bạn cùng làm đề tài muốn thử phản biện lẫn nhau: một người trình bày luận điểm, người kia tìm điểm yếu.",w:"Phản biện cần người đối thoại thật."},
+{l:"e",c:"Luyện đề",ic:"⏱️",a:"S",t:"Bạn làm bài trắc nghiệm online 30 câu có tính điểm và giới hạn thời gian để xem trình độ hiện tại.",w:"Tự kiểm tra trình độ cần làm một mình cho đúng thực lực."},
+{l:"e",c:"Phân công",ic:"🗓️",a:"T",t:"CLB của bạn cần lên kế hoạch cho sự kiện sắp tới: 4 thành viên phải thống nhất địa điểm, ngân sách và người phụ trách.",w:"Thống nhất nhiều việc cùng lúc cần bàn trực tiếp."},
+// ===== Khó =====
+{l:"h",c:"Phân tích",ic:"📊",a:"T",t:"Bạn làm đề tài nhóm và rất tự tin với phương pháp phân tích A. Hai bạn còn lại quen phương pháp B, và hai cách cho kết quả khác nhau. Cô sẽ chấm cả nhóm một điểm chung, tối nay phải chốt.",w:"Điểm chung nên cả nhóm phải thống nhất phương pháp, tự tin riêng không đủ."},
+{l:"h",c:"Thuyết trình",ic:"🗒️",a:"S",t:"Nhóm 4 bạn đã chốt xong slide và phân phần nói. Hôm nay bạn cần học thuộc lời thoại phần 2 phút của mình để mai ghép. Một bạn cùng nhóm ngồi bàn Team nhưng đang bận việc khác.",w:"Học thuộc phần của mình là việc cá nhân, dù bài chung."},
+{l:"h",c:"Giải bài",ic:"🔁",a:"T",t:"Bạn đang học đệ quy trong lập trình. Bạn chạy được mọi ví dụ trong sách nhưng không giải thích được vì sao nó chạy đúng. Hai bạn cùng lớp cũng đang học chủ đề này.",w:"Chạy được mà không giải thích được là lỗ hổng, giải thích cho nhau sẽ lộ ra."},
+{l:"h",c:"Ghi nhớ",ic:"🧠",a:"S",t:"Bạn hiểu rõ đề cương nhưng nhớ kém, cần đọc đi đọc lại và tự đặt câu hỏi. Ba bạn giỏi đề nghị ôn chung cho vui và đồng ý nói chuyện nhỏ nhẹ.",w:"Ghi nhớ cần lặp lại theo nhịp riêng, ôn chung dễ bị chệch nhịp."},
+{l:"h",c:"Viết",ic:"🔍",a:"T",t:"Bạn vừa viết xong bản nháp tiểu luận cá nhân, còn 2 ngày nữa mới nộp. Bạn thấy bài ổn nhưng chưa ai đọc. Một bạn giỏi văn đồng ý đọc và góp ý ngay chiều nay.",w:"Bài cá nhân vẫn cần người đọc ở bước chỉnh sửa để thấy lỗi mình không tự thấy."},
+{l:"h",c:"Ý tưởng",ic:"📈",a:"S",t:"Nhóm 5 bạn tranh luận về hướng dự án đã 40 phút mà chưa ngã ngũ, ai cũng giữ ý mình. Bạn nhận ra cần thêm số liệu thị trường để quyết định, và việc của bạn là tìm 3 nguồn số liệu.",w:"Tranh luận bế tắc thì tách ra tìm dữ kiện riêng, rồi mang về bàn tiếp."},
+{l:"h",c:"Thuyết trình",ic:"🗣️",a:"T",t:"Ngày mai bạn thi nói tiếng Anh với chủ đề đã chuẩn bị. Bạn nói rất trôi chảy khi một mình nhưng hay run khi có người nghe. Một bạn đồng ý đóng vai giám khảo cho bạn.",w:"Chỗ yếu của bạn là run khi có người nghe, nên phải luyện đúng với người nghe."},
+{l:"h",c:"Kiểm tra",ic:"🧾",a:"S",t:"Còn 30 phút nữa nộp bài nhóm. Bạn là người duy nhất được chỉnh file cuối để tránh lỗi phiên bản, cần rà chính tả, định dạng và số trang cho báo cáo 25 trang. Ba bạn còn lại đã gửi phần và ngồi rảnh.",w:"Chỉ một người được sửa file nên việc rà soát chi tiết cần tập trung, hỏi han chỉ làm chậm."},
+{l:"h",c:"Giảng bài",ic:"⏰",a:"T",t:"Tối nay bạn có hai bài cần hiểu sâu nhưng thời gian chỉ đủ cho một bài. Một bạn đã làm xong bài còn lại và sẵn lòng giải thích cho bạn trong 20 phút.",w:"Nhờ người đã hiểu giảng nhanh là cách tiết kiệm thời gian nhất."},
+{l:"h",c:"Ôn tập",ic:"😰",a:"S",t:"Đêm trước thi, bạn dễ lo lắng và thường bị ảnh hưởng khi nghe bạn khác khoe đã ôn được bao nhiêu chương. Bạn muốn xem lại ghi chú của chính mình.",w:"Biết mình dễ bị ảnh hưởng thì nên tránh môi trường so sánh."},
+{l:"h",c:"Đánh giá",ic:"👩‍💼",a:"S",t:"Bạn là trưởng nhóm, cần đọc lại phần việc của 4 thành viên để viết nhận xét tiến độ gửi cô. Mọi người đã nộp đủ phần và không cần hỏi thêm ai.",w:"Đánh giá cần cái nhìn độc lập, ngồi một mình đọc kỹ trước khi viết."},
+{l:"h",c:"Giải bài",ic:"❌",a:"T",t:"Bạn làm sai nhiều câu trong bài thi thử và thấy nản. Bạn muốn xem lại từng câu sai nhưng không rõ mình sai ở bước nào. Hai bạn đã làm đúng những câu đó.",w:"Không tự thấy mình sai ở đâu thì xem cách làm của người làm đúng sẽ chỉ ra ngay."}
+];
+var $=function(i){return document.getElementById(i)};
+var st,tm,drag=null,TT={e:15000,h:20000},BASE={e:10,h:25};
+function pick(a,n){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
+function show(id){["start","game","end"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});if(id==="game")$("game").style.display="flex"}
+function begin(){
+  var e=BANK.filter(function(x){return x.l==="e"}),h=BANK.filter(function(x){return x.l==="h"});
+  st={list:pick(pick(e,5).concat(pick(h,5)),10),i:0,sc:0,max:0,S:0,T:0,ok:0,eOk:0,hOk:0,cat:{S:[],T:[]},locked:false};
+  st.max=st.list.reduce(function(a,q){return a+BASE[q.l]+5},0);
+  $("pS").innerHTML="";$("pT").innerHTML="";show("game");load();
+}
+function load(){
+  var q=st.list[st.i];st.locked=false;st.tmax=TT[q.l];st.left=st.tmax;
+  $("no").textContent=(st.i+1)+"/10";$("sc").textContent=st.sc;
+  $("chips").innerHTML="<span class='chip "+q.l+"'>"+(q.l==="e"?"🟢 Thường":"🔴 Khó")+"</span><span class='chip'>"+q.c+"</span>";
+  $("qi").textContent=q.ic;$("qt").textContent=q.t;
+  var c=$("qc");c.classList.remove("hide","back");c.style.transform="";c.style.pointerEvents="";
+  $("dr").classList.remove("hide");$("toast").classList.add("hide");$("next").classList.add("hide");
+  $("tb").classList.remove("low");$("ti").style.width="100%";
+  clearInterval(tm);tm=setInterval(function(){
+    st.left-=100;$("ti").style.width=Math.max(st.left/st.tmax*100,0)+"%";
+    $("tl").textContent=Math.max(Math.ceil(st.left/1000),0)+"s";
+    if(st.left<=6000)$("tb").classList.add("low");
+    if(st.left<=0)choose(null);
+  },100);
+}
+function choose(z){
+  if(st.locked)return;st.locked=true;clearInterval(tm);
+  var q=st.list[st.i],name=q.a==="S"?"SOLO":"TEAM",t=$("toast"),m;
+  if(z){st[z]++;if(st.cat[z].indexOf(q.c)<0)st.cat[z].push(q.c);
+    $("p"+z).insertAdjacentHTML("beforeend","<span>"+q.ic+"</span>")}
+  $("qc").classList.add("hide");$("dr").classList.add("hide");
+  if(z===q.a){var p=BASE[q.l]+Math.round(5*st.left/st.tmax);st.sc+=p;st.ok++;st[q.l==="e"?"eOk":"hOk"]++;
+    t.className="toast ok";m="✅ +"+p+" điểm. Quán cũng gợi ý <b>"+name+"</b>. "+q.w}
+  else if(z===null){t.className="toast bad";m="⏰ Hết giờ! Quán gợi ý <b>"+name+"</b>. "+q.w}
+  else{t.className="toast bad";m="🤔 Quán gợi ý <b>"+name+"</b> cho tình huống này. "+q.w}
+  t.innerHTML=m;$("sc").textContent=st.sc;
+  $("next").textContent=st.i===9?"Xem kết quả →":"Câu tiếp theo →";$("next").classList.remove("hide");
+}
+function nextQ(){st.i++;if(st.i>=10)finish();else load()}
+function rank(){
+  var f=st.sc/st.max;
+  if(f>=.93&&st.hOk===5)return["👑","Bậc thầy chọn chỗ","Bạn đúng cả 5 câu khó và rất nhanh. Quán chưa gặp khách nào tinh tế như bạn."];
+  if(f>=.8)return["🏆","Chuyên gia chọn chỗ","Bạn gần như luôn chọn đúng chỗ, chỉ còn vài giây hoặc câu khó nữa là lên hạng cao nhất."];
+  if(f>=.6)return["🌟","Khách sành điệu","Bạn nắm khá chắc khi nào cần Solo, khi nào cần Team."];
+  if(f>=.4)return["☕","Khách quen","Bạn đang quen dần, các câu khó còn dễ nhầm."];
+  return["🌱","Khách mới","Chơi thêm một lượt, bạn sẽ thấy ngay quy luật."];
+}
+function finish(){
+  clearInterval(tm);show("end");
+  var n=st.S+st.T,sp=n?Math.round(st.S/n*100):50,tp=100-sp,r=rank(),i,t,x;
+  if(sp>=70){i="🎧";t="Bạn là chiến binh SOLO";x="Bạn nạp kiến thức tốt nhất khi một mình, yên tĩnh. Hãy chọn khu Solo cho các buổi học chính. Khi cần trao đổi, hẹn nhóm vào một khung giờ riêng để không mất tập trung."}
+  else if(sp<=30){i="👥";t="Bạn là linh hồn TEAM";x="Bạn bật ý tưởng và nhớ lâu nhất khi được trao đổi. Hãy chọn khu Team, rủ bạn cùng học và giảng lại cho nhau. Với việc cần tập trung sâu, thử dành 30 phút Solo trước khi vào nhóm."}
+  else{i="⚖️";t="Bạn là người học LINH HOẠT";x="Bạn biết lúc nào cần tập trung và lúc nào cần trao đổi. Solo để nạp kiến thức, Team để bật ý tưởng và kiểm tra lại. Cách chia khu của quán hợp với bạn nhất."}
+  var cs=st.cat.S.length?st.cat.S.join(", "):"chưa có",ct=st.cat.T.length?st.cat.T.join(", "):"chưa có";
+  $("eI").textContent=i;$("eT").textContent=t;
+  $("mA").style.width=sp+"%";$("mB").style.width=tp+"%";$("mL").textContent="Solo "+sp+"%  ·  Team "+tp+"%";
+  $("eX").innerHTML=x+"<br><br>🎧 <b>Bạn chọn Solo cho:</b> "+cs+"<br>👥 <b>Bạn chọn Team cho:</b> "+ct;
+  $("eR").innerHTML="<span>Điểm</span>"+st.sc;$("eE").innerHTML="<span>Câu thường</span>"+st.eOk+"/5";$("eH").innerHTML="<span>Câu khó</span>"+st.hOk+"/5";
+  $("eK").innerHTML=r[0]+" Hạng: <b>"+r[1]+"</b><br>"+r[2];
+}
+// kéo thả
+function zoneAt(x,y){var o=document.elementFromPoint(x,y);return o&&o.closest(".zone")}
+$("qc").addEventListener("pointerdown",function(e){if(st.locked)return;drag={x:e.clientX,y:e.clientY,m:false};$("qc").setPointerCapture(e.pointerId)});
+$("qc").addEventListener("pointermove",function(e){
+  if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y,c=$("qc");
+  if(!drag.m&&Math.hypot(dx,dy)>6){drag.m=true;c.classList.add("drag")}
+  if(drag.m){c.style.transform="translate("+dx+"px,"+dy+"px) rotate("+dx/40+"deg)";
+    c.style.pointerEvents="none";var z=zoneAt(e.clientX,e.clientY);
+    $("zS").classList.toggle("over",!!z&&z.id==="zS");$("zT").classList.toggle("over",!!z&&z.id==="zT");c.style.pointerEvents=""}
+});
+function endDrag(e,cancel){
+  if(!drag)return;var d=drag,c=$("qc");drag=null;c.classList.remove("drag");
+  $("zS").classList.remove("over");$("zT").classList.remove("over");
+  if(!d.m)return;
+  var z=cancel?null:zoneAt(e.clientX,e.clientY);
+  if(z&&!st.locked)choose(z.id==="zS"?"S":"T");
+  else{c.classList.add("back");c.style.transform=""}
+}
+$("qc").addEventListener("pointerup",function(e){endDrag(e,false)});
+$("qc").addEventListener("pointercancel",function(e){endDrag(e,true)});
+$("zS").onclick=function(){if(!st.locked)choose("S")};$("zT").onclick=function(){if(!st.locked)choose("T")};
+$("btnStart").onclick=begin;$("again").onclick=begin;$("next").onclick=nextQ;
+document.addEventListener("keydown",function(e){
+  if($("game").classList.contains("hide"))return;
+  if(e.key==="ArrowLeft"&&!st.locked)choose("S");
+  else if(e.key==="ArrowRight"&&!st.locked)choose("T");
+  else if(e.key==="Enter"&&st.locked){e.preventDefault();nextQ()}
+});
+</script>
+</body>
+</html>
